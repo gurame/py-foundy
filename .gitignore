@@ -1,0 +1,160 @@
+# ===============================
+# 🧠 Python / AI Backend Project
+# ===============================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+.conda/
+.mamba/
+*.conda
+*.egg-info/
+.eggs/
+
+# Mamba / Conda environment backups
+*.yml~
+conda-meta/
+.pkgs/
+
+# Build / Distribution
+build/
+dist/
+wheels/
+*.egg
+MANIFEST
+
+# Logs / debug
+*.log
+logs/
+debug.log
+*.out
+*.err
+
+# Unit test / coverage reports
+.coverage
+.coverage.*
+.cache
+.nox/
+.pytest_cache/
+htmlcov/
+.tox/
+
+# Ruff / Mypy / Pyright / Pylint caches
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.dmypy.json
+.dmypy/
+.pyre_check/
+.pyright/
+report/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+notebooks/.ipynb_checkpoints/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pre-commit / Git
+.pre-commit-config.yaml~
+.pre-commit-hooks.yaml~
+.gitconfig
+.gitignore~
+.gitmodules~
+
+# Data / AI artifacts
+# data/  # Allow data/ directory for RAG documents
+datasets/
+outputs/
+results/
+checkpoints/
+artifacts/
+tmp/
+temp/
+experiments/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.csv
+*.jsonl
+
+# Large files (embeddings, model weights, etc.)
+# models/
+model_weights/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.h5
+*.onnx
+
+# LangChain / LangGraph
+chroma/
+chroma_db/
+vector_store/
+local_cache/
+langchain_cache/
+# memory/
+*.index
+*.faiss
+
+# Environment and secrets
+.env
+.env.local
+.env.production
+# Allow .env.sample for documentation
+!.env.sample
+*.pem
+*.key
+*.crt
+secrets.json
+config.yaml
+config.yml
+
+# Documentation / reports
+docs/_build/
+site/
+*.pdf
+*.pptx
+
+# VS Code workspace metadata (optional)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+
+# ===============================
+# ✅ Project-specific paths
+# ===============================
+
+# Generated files
+src/__pycache__/
+src/**/*.pyc
+src/**/*.pyo
+
+# Local tests / sandbox
+sandbox/
+scratch/
+drafts/
+
+# Mamba lock / env export
+conda-lock.yml
+environment.lock.yml

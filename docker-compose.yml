@@ -1,0 +1,54 @@
+services:
+  chromadb:
+    image: chromadb/chroma:0.5.20
+    container_name: py-foundy-chromadb
+    ports:
+      - "8001:8000"  # Map ChromaDB port to avoid conflict with FastAPI
+    volumes:
+      - chromadb_data:/chroma/chroma  # Persistent storage
+    environment:
+      - CHROMA_SERVER_CORS_ALLOW_ORIGINS=["http://localhost:8000","http://127.0.0.1:8000"]
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+      - CHROMA_SERVER_GRPC_PORT=50051
+      # Optional: Enable authentication in production
+      # - CHROMA_SERVER_AUTH_CREDENTIALS_FILE=/chroma/auth/credentials
+      # - CHROMA_SERVER_AUTH_CREDENTIALS_PROVIDER=chromadb.auth.providers.HtpasswdFileServerAuthCredentialsProvider
+    # No explicit command - use the default entrypoint
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - py-foundy-network
+
+  # Optional: Redis for enhanced caching (future use)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: py-foundy-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   command: redis-server --appendonly yes
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #   restart: unless-stopped
+  #   networks:
+  #     - py-foundy-network
+
+volumes:
+  chromadb_data:
+    driver: local
+  # redis_data:
+  #   driver: local
+
+networks:
+  py-foundy-network:
+    driver: bridge

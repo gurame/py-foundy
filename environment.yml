@@ -1,0 +1,56 @@
+name: py-foundy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Backend
+      - fastapi==0.115.14
+      - uvicorn[standard]==0.30.6
+
+      # LangChain / LangGraph
+      - langchain==0.3.27              # serie actual
+      - langchain-community==0.3.27    # tools/memory
+      - langchain-openai==0.3.35       # integra con SDK openai (lo arrastra)
+      - langchain-anthropic==0.3.21    # integra con SDK anthropic (lo arrastra)
+      - langchain-google-genai==2.1.12 # integra con SDK google-genai (lo arrastra)
+      - langgraph==0.6.8               # última serie estable en PyPI
+
+      # Vector store + memoria
+      - chromadb==0.5.23
+      - sqlalchemy==2.0.43
+
+      # Configuración/utilidades usadas por tu código
+      - pydantic==2.8.2
+      - pydantic-settings==2.4.0
+      - python-dotenv==1.0.1
+      - httpx==0.27.2
+      - dependency-injector==4.42.0
+      
+      # Production-grade logging and observability (console output)
+      - structlog==24.1.0               # Structured logging
+      - opentelemetry-api==1.37.0       # OpenTelemetry API
+      - opentelemetry-sdk==1.37.0       # OpenTelemetry SDK (includes console exporters)
+      - opentelemetry-instrumentation-fastapi==0.58b0  # FastAPI auto-instrumentation
+      - opentelemetry-instrumentation-httpx==0.58b0    # HTTP client instrumentation
+      - opentelemetry-instrumentation-logging==0.58b0  # Logging instrumentation
+      
+      # Production middleware and validation
+      - slowapi==0.1.9                  # Rate limiting (verified)
+      - python-multipart==0.0.20        # Form data handling (verified)
+      - email-validator==2.3.0          # Email validation (verified)
+      - fastapi-problem-details==0.1.4  # RFC 7807 Problem Details (verified)
+
+      # Testing and Quality Tooling
+      - black==23.9.1
+      - ruff==0.6.9
+      - mypy==1.11.2
+      - pytest==8.4.2
+      - pytest-cov==7.0.0              # Coverage reporting
+      - pytest-asyncio==1.2.0          # Async test support
+      - pre-commit==3.8.0
+      
+      # Security Scanning
+      - bandit==1.8.6                  # Security linting
+      - safety==3.6.2                  # Dependency vulnerability scanning
